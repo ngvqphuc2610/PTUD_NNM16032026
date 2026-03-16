@@ -25,7 +25,6 @@ let reservationSchema = mongoose.Schema({
     user: {
         type: mongoose.Types.ObjectId,
         ref: 'user',
-        unique: true,
         require: true
     },
     items: {
@@ -47,4 +46,9 @@ let reservationSchema = mongoose.Schema({
 }, {
     timestamps: true
 })
-module.exports = new mongoose.model('reservation',reservationSchema)
+reservationSchema.index({
+    user: 1,
+    status: 1,
+    createdAt: -1
+})
+module.exports = new mongoose.model('reservation', reservationSchema)
